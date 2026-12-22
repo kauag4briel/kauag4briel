@@ -9,10 +9,10 @@
   const refazer = document.getElementById('refazer');
   const NS = 'http://www.w3.org/2000/svg';
 
-  const ORIGINAL = [[2150, -628], [2290, -880], [2470, -430], [2640, -690]];
-  const RETO = [[2150, -660], [2310, -660], [2480, -660], [2640, -660]];
+  const ORIGINAL = [[2790, -1980], [2990, -2350], [3260, -1700], [3480, -2090]];
+  const RETO = [[2790, -2035], [3020, -2035], [3250, -2035], [3480, -2035]];
   const NOMES = ['Início do til', 'Primeira curva do til', 'Segunda curva do til', 'Fim do til'];
-  const LIMITE = { x: [1500, 2690], y: [-1000, -80] };
+  const LIMITE = { x: [200, 3600], y: [-2650, -150] };
   const calmo = matchMedia('(prefers-reduced-motion: reduce)');
   const estreito = matchMedia('(max-width: 760px)');
 
@@ -49,12 +49,12 @@
 
   // No celular o nome quebra em duas linhas para continuar grande.
   const ajustar = () => {
-    svg.setAttribute('viewBox', estreito.matches ? '20 -770 1410 1680' : '20 -860 2690 885');
-    linha2.setAttribute('transform', estreito.matches ? 'translate(-1397 885)' : '');
+    svg.setAttribute('viewBox', estreito.matches ? '100 -2440 5000 4990' : '100 -2440 10250 2470');
+    linha2.setAttribute('transform', estreito.matches ? 'translate(0 2520)' : 'translate(5230 0)');
     const escala = svg.getScreenCTM()?.a || 1;
     alcas.forEach(({ alvo, ponto }) => {
       alvo.setAttribute('r', 22 / escala);
-      ponto.setAttribute('r', 6.5 / escala);
+      ponto.setAttribute('r', (estreito.matches ? 5 : 6.5) / escala);
     });
   };
 
@@ -82,7 +82,7 @@
 
   alcas.forEach(({ g }, i) => {
     let folga = null;
-    const local = (e) => new DOMPoint(e.clientX, e.clientY).matrixTransform(linha2.getScreenCTM().inverse());
+    const local = (e) => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
     g.addEventListener('pointerdown', (e) => {
       if (e.button) return;
       const p = local(e);
@@ -101,7 +101,7 @@
       const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
       if (!d) return;
       e.preventDefault();
-      const n = e.shiftKey ? 60 : 20;
+      const n = e.shiftKey ? 150 : 50;
       mover(i, pontos[i][0] + d[0] * n, pontos[i][1] + d[1] * n);
     });
   });

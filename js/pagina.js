@@ -1,5 +1,5 @@
 {
-  const { contatos = {}, certificados = [] } = window.PORTFOLIO || {};
+  const { foto, contatos = {}, certificados = [] } = window.PORTFOLIO || {};
   const criar = (tag, texto) => {
     const e = document.createElement(tag);
     if (texto) e.textContent = texto;
@@ -46,44 +46,33 @@
   document.getElementById('fechar').addEventListener('click', () => visor.close());
   visor.addEventListener('click', (e) => { if (e.target === visor) visor.close(); });
 
-  /* As duas portas do sistema do sindicato */
-  const PORTAS = {
-    associado: {
-      tela: 'assets/projetos/sindicato-associado-celular.webp',
-      alt: 'Entrada do portal do associado, com CPF e senha',
-      itens: ['Aluguel de máquinas', 'Pagamento por PIX, boleto ou cartão', 'Cursos do SENAR', 'Convênios', 'Propriedades'],
-    },
-    gestao: {
-      tela: 'assets/projetos/sindicato-gestao-celular.webp',
-      alt: 'Entrada do portal do sindicato, com e-mail e senha',
-      itens: ['Associados', 'Frota e manutenção', 'Almoxarifado', 'Financeiro', 'Cursos, comunicação e relatórios'],
-    },
-  };
-  const abas = [...document.querySelectorAll('.portas [role=tab]')];
-  const painel = document.getElementById('porta');
-  const itens = document.getElementById('porta-lista');
-  const tela = document.getElementById('porta-tela');
-  new Image().src = PORTAS.gestao.tela;
+  /* Com foto cadastrada, ela ocupa o lugar do celular na abertura */
+  const centro = document.getElementById('centro');
+  if (foto) {
+    const img = criar('img');
+    img.src = foto; img.alt = 'Kauã Gabriel';
+    centro.classList.add('foto');
+    centro.replaceChildren(img);
+  } else if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    document.querySelector('.palco').addEventListener('pointermove', (e) => {
+      centro.style.setProperty('--ry', (e.clientX / innerWidth - 0.5) * 26 - 8 + 'deg');
+      centro.style.setProperty('--rx', 10 - (e.clientY / innerHeight) * 12 + 'deg');
+    });
+  }
 
-  const abrir = (aba) => {
-    abas.forEach((a) => {
-      a.setAttribute('aria-selected', a === aba);
-      a.tabIndex = a === aba ? 0 : -1;
+  /* Formulário de orçamento: monta a mensagem e abre o WhatsApp */
+  const form = document.getElementById('orcamento');
+  if (contatos.whatsapp) {
+    form.hidden = false;
+    document.getElementById('contato').classList.add('com-form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const valor = (id) => document.getElementById(id).value.trim();
+      const texto = `Oi, Kauã! Sou ${valor('f-nome')}. Preciso de: ${valor('f-tipo')}.\n\n${valor('f-ideia')}`;
+      const a = criar('a');
+      a.href = `https://wa.me/${contatos.whatsapp}?text=${encodeURIComponent(texto)}`;
+      a.target = '_blank'; a.rel = 'noopener';
+      a.click();
     });
-    const p = PORTAS[aba.dataset.porta];
-    painel.setAttribute('aria-labelledby', aba.id);
-    itens.replaceChildren(...p.itens.map(t => criar('li', t)));
-    tela.src = p.tela; tela.alt = p.alt;
-    itens.classList.remove('troca');
-    void itens.offsetWidth;
-    itens.classList.add('troca');
-  };
-  abas.forEach((aba, i) => {
-    aba.addEventListener('click', () => abrir(aba));
-    aba.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      const outra = abas[(i + 1) % abas.length];
-      abrir(outra); outra.focus();
-    });
-  });
+  }
 }
