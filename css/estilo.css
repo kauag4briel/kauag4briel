@@ -1,0 +1,133 @@
+@font-face{font-family:"Young Serif";src:url(../assets/fontes/young-serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(../assets/fontes/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+
+:root{
+  color-scheme:light;
+  --ocre:#dca437; --tinta:#1b1712; --papel:#f7f5f1;
+  --azul:#0421b0; --verde:#0b5c45; --vinho:#4a1420;
+  --curva:cubic-bezier(.2,.8,.2,1);
+  --gutter:max(5vw,18px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0}
+ul{list-style:none;padding:0}
+h2,.frase,.saga{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(36px,5.4vw,80px)}
+h3{font-size:17px;font-weight:650}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+button{font:inherit;color:inherit}
+.faixa{padding-inline:max(var(--gutter),calc((100vw - 1500px)/2))}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pular{position:absolute;left:-999px;z-index:9;background:var(--tinta);color:var(--papel);padding:12px 18px}
+.pular:focus{left:12px;top:12px}
+
+/* topo e abertura */
+.topo{background:var(--ocre);display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px}
+.topo a{text-decoration:none;font-weight:550;display:inline-flex;align-items:center;min-height:44px}
+.topo nav{display:flex;gap:clamp(14px,2.4vw,36px)}
+.topo a,.rodape a{background:linear-gradient(currentColor,currentColor) 0 calc(50% + .8em)/0 1px no-repeat;transition:background-size .45s var(--curva)}
+.topo a:hover,.rodape a:hover{background-size:100% 1px}
+.abertura{background:var(--ocre);min-height:calc(100svh - 72px);display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding-bottom:clamp(28px,4vw,56px)}
+#nome{width:100%;max-height:62svh;overflow:visible;display:block;margin-top:auto}
+.letras path{fill:var(--tinta)}
+#til,#til-final path{fill:none;stroke:var(--papel);stroke-width:104;stroke-linecap:round;stroke-linejoin:round}
+.haste{stroke:var(--tinta);vector-effect:non-scaling-stroke;stroke-width:1.5}
+.alca{cursor:grab;touch-action:none;outline:none}
+.alca:active{cursor:grabbing}
+.alca .alvo{fill:transparent}
+.alca .ponto{fill:var(--ocre);stroke:var(--tinta);stroke-width:2;vector-effect:non-scaling-stroke;transition:fill .25s var(--curva)}
+.alca:hover .ponto,.alca:focus-visible .ponto,.alca:active .ponto{fill:var(--tinta)}
+.alca:focus-visible .alvo{stroke:var(--tinta);stroke-width:2;vector-effect:non-scaling-stroke}
+.abertura-pe{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 6vw;align-items:end}
+.frase{font-size:clamp(26px,3.1vw,46px);line-height:1.12;max-width:19em}
+.curva{justify-self:end;max-width:27em;font-size:16px}
+.curva code{display:block;margin-top:8px;font:500 14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.curva button{background:none;border:0;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:.22em;cursor:pointer}
+
+/* projetos */
+.projeto{color:#fff;padding-block:clamp(64px,9vw,144px)}
+.chamada{font-size:clamp(18px,1.55vw,23px);line-height:1.45;max-width:32em;text-wrap:pretty}
+.tela{border-radius:10px;width:100%}
+.fone{border-radius:clamp(18px,2vw,30px);border:clamp(5px,.55vw,8px) solid #0d0d10}
+.ir{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid currentColor;border-radius:4px;text-decoration:none;font-weight:600;transition:background-color .4s var(--curva),color .4s var(--curva)}
+.ir:hover{background:#fff;color:var(--campo)}
+.vant{--campo:var(--azul);background:var(--azul);overflow:clip}
+.vant-texto{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 5vw;align-items:end}
+.vant h2{font-size:clamp(52px,10vw,160px);line-height:.95}
+.estado{display:flex;gap:10px;align-items:baseline;margin-top:18px;font-weight:600}
+.estado span{flex:none;width:10px;height:10px;border-radius:50%;background:var(--ocre)}
+.vant-telas{position:relative;margin-block:clamp(40px,6vw,88px);padding-left:max(var(--gutter),calc((100vw - 1500px)/2))}
+.vant-telas .tela{width:79%;margin-left:auto;border-radius:12px 0 0 12px}
+.vant-telas .fone{position:absolute;width:20%;max-width:330px;bottom:-9%;left:max(var(--gutter),calc((100vw - 1500px)/2))}
+.ficha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:28px 4vw;align-items:start;padding-top:12px}
+.ficha h3{margin-bottom:6px}
+.nota{margin-top:10px;font-size:15px}
+
+.sind{--campo:var(--verde);background:var(--verde)}
+.sind-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:40px 9vw;align-items:center}
+.sind-texto .chamada{margin-top:24px}
+.portas{display:inline-flex;margin-top:40px;padding:5px;border-radius:12px;background:#08432f}
+.portas button{border:0;background:none;border-radius:8px;min-height:46px;padding:0 24px;font-weight:600;cursor:pointer;transition:background-color .35s var(--curva),color .35s var(--curva)}
+.portas [aria-selected=true]{background:#fff;color:var(--verde)}
+#porta{min-height:15.5em;margin-top:18px}
+#porta li{padding:10px 0;border-bottom:1px solid #ffffff40;font-size:19px;max-width:30em}
+.sind-grade .fone{width:100%}
+.troca{animation:troca .55s var(--curva)}
+@keyframes troca{from{opacity:.2;transform:translateY(14px)}}
+.sind-site{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 5vw;align-items:end;margin-top:clamp(64px,8vw,120px)}
+.sind-site h3{font:400 clamp(24px,2.3vw,34px)/1.15 "Young Serif",Georgia,serif;margin-bottom:14px}
+.sind-site p+p{margin-top:12px}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.sind-site .links{margin-top:26px}
+
+.adv{background:var(--vinho);overflow:clip;padding-block:0}
+.adv .faixa{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:5vw;align-items:center;height:clamp(380px,46vw,640px)}
+.adv .chamada{margin-top:24px}
+.paragrafo{font:400 clamp(420px,62vw,900px)/.8 "Young Serif",Georgia,serif;color:#6d2433;justify-self:center;align-self:center;user-select:none}
+
+/* formação */
+.formacao{padding-block:clamp(72px,10vw,160px)}
+.formacao h2{max-width:13em}
+.escola{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px 5vw;align-items:end;margin-top:clamp(40px,6vw,88px);padding-top:24px;border-top:1px solid var(--tinta)}
+.saga{font-size:clamp(28px,3.6vw,54px)}
+#certificados{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:32px 24px;margin-top:56px}
+#certificados[hidden]{display:none}
+#certificados button{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:zoom-in}
+#certificados img{width:100%;aspect-ratio:1.414;object-fit:cover;background:#e6e2da;margin-bottom:12px;transition:transform .6s var(--curva)}
+#certificados button:hover img{transform:translateY(-6px)}
+#certificados strong,#certificados span{display:block}
+#visor{border:0;padding:16px;background:var(--papel);color:var(--tinta);max-width:min(1100px,94vw);max-height:94svh}
+#visor::backdrop{background:#1b1712e0}
+#visor img{max-height:76svh;margin:8px auto}
+#visor button{min-height:44px;background:none;border:0;text-decoration:underline;cursor:pointer}
+
+/* contato */
+.contato{background:var(--ocre);padding-block:clamp(72px,9vw,144px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 5vw;align-items:end}
+#til-final{grid-column:1/-1;width:clamp(180px,26vw,400px);overflow:visible;margin-left:-3%}
+#contatos li{border-top:1px solid var(--tinta);padding:10px 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 20px}
+#contatos a{font-size:19px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;overflow-wrap:anywhere}
+.rodape{background:var(--tinta);color:var(--papel);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;padding-block:20px}
+.rodape a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+
+@media(max-width:760px){
+  .vant-texto,.sind-grade,.sind-site,.escola,.contato,.abertura-pe{grid-template-columns:minmax(0,1fr)}
+  .marca{font-size:16px}.topo nav{font-size:16px}
+  #nome{max-height:none;margin-top:0}
+  .abertura{min-height:0}
+  .curva{justify-self:start}
+  .vant-telas .tela{width:190%;max-width:none;margin:0}
+  .vant-telas .fone{position:relative;left:auto;bottom:auto;width:58%;max-width:270px;margin-top:-14%}
+  .ficha{grid-template-columns:minmax(0,1fr)}
+  .ficha .ir{justify-self:start}
+  .sind-grade .fone{width:72%;max-width:320px;justify-self:center}
+  .portas{margin-top:28px}
+  #porta{min-height:0}
+  .adv .faixa{position:relative;height:440px;grid-template-columns:minmax(0,1fr);align-items:end;padding-bottom:44px}
+  .adv .faixa>div{position:relative;z-index:1}
+  .paragrafo{position:absolute;right:-30px;top:-20px;font-size:480px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

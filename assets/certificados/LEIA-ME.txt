@@ -1,0 +1,1 @@
+Coloque aqui as imagens dos certificados e cadastre cada uma em js/conteudo.js.
