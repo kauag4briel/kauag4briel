@@ -9,10 +9,10 @@
   const refazer = document.getElementById('refazer');
   const NS = 'http://www.w3.org/2000/svg';
 
-  const ORIGINAL = [[2790, -1980], [2990, -2350], [3260, -1700], [3480, -2090]];
-  const RETO = [[2790, -2035], [3020, -2035], [3250, -2035], [3480, -2035]];
+  const ORIGINAL = [[1955, -690], [2085, -850], [2270, -560], [2400, -735]];
+  const RETO = [[1955, -712], [2105, -712], [2250, -712], [2400, -712]];
   const NOMES = ['Início do til', 'Primeira curva do til', 'Segunda curva do til', 'Fim do til'];
-  const LIMITE = { x: [200, 3600], y: [-2650, -150] };
+  const LIMITE = { x: [100, 2520], y: [-980, -60] };
   const calmo = matchMedia('(prefers-reduced-motion: reduce)');
   const estreito = matchMedia('(max-width: 760px)');
 
@@ -49,8 +49,8 @@
 
   // No celular o nome quebra em duas linhas para continuar grande.
   const ajustar = () => {
-    svg.setAttribute('viewBox', estreito.matches ? '100 -2440 5000 4990' : '100 -2440 10250 2470');
-    linha2.setAttribute('transform', estreito.matches ? 'translate(0 2520)' : 'translate(5230 0)');
+    svg.setAttribute('viewBox', estreito.matches ? '30 -880 3345 1760' : '60 -900 6900 920');
+    linha2.setAttribute('transform', estreito.matches ? 'translate(0 860)' : 'translate(3590 0)');
     const escala = svg.getScreenCTM()?.a || 1;
     alcas.forEach(({ alvo, ponto }) => {
       alvo.setAttribute('r', 22 / escala);
@@ -101,7 +101,7 @@
       const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
       if (!d) return;
       e.preventDefault();
-      const n = e.shiftKey ? 150 : 50;
+      const n = e.shiftKey ? 60 : 20;
       mover(i, pontos[i][0] + d[0] * n, pontos[i][1] + d[1] * n);
     });
   });
